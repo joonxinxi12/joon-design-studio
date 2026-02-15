@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Portfolio Builder</title>
+    <!-- Google Font: Poppins for a clean, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button onclick="saveData()">Save My Work</button>
+
+    <!-- Header with branding and navigation -->
+    <header>
+        <div class="container">
+            <h1 contenteditable="true">Your Studio Name</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#moodboard">Moodboard</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content sections -->
+    <main>
+        <!-- Home Section -->
+        <section id="home">
+            <div class="container">
+               <h2 contenteditable="true">Welcome to Your Design Studio</h2>
+                <p>Create stunning interior design portfolios and moodboards effortlessly. Click on any text to edit it, and upload images from your computer.</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <h2>About Us</h2>
+                <p contenteditable="true">We are a team of passionate interior designers dedicated to transforming spaces into beautiful, functional environments. Edit this text to customize your story.</p>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio">
+            <div class="container">
+                <h2>Portfolio</h2>
+                <p>Showcase your projects. Click on descriptions to edit, and upload images below each category.</p>
+                
+                <!-- Living Room Sub-Section -->
+                <div class="portfolio-item">
+                    <h3>Living Room</h3>
+                    <p contenteditable="true">Describe your living room designs here. Click to edit.</p>
+                    <input type="file" id="living-room-upload" accept="image/*" multiple>
+                    <div id="living-room-gallery" class="image-gallery"></div>
+                </div>
+                
+                <!-- Kitchen Sub-Section -->
+                <div class="portfolio-item">
+                    <h3>Kitchen</h3>
+                    <p contenteditable="true">Describe your kitchen designs here. Click to edit.</p>
+                    <input type="file" id="kitchen-upload" accept="image/*" multiple>
+                    <div id="kitchen-gallery" class="image-gallery"></div>
+                </div>
+                
+                <!-- Bedroom Sub-Section -->
+                <div class="portfolio-item">
+                    <h3>Bedroom</h3>
+                    <p contenteditable="true">Describe your bedroom designs here. Click to edit.</p>
+                    <input type="file" id="bedroom-upload" accept="image/*" multiple>
+                    <div id="bedroom-gallery" class="image-gallery"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Moodboard Section -->
+        <section id="moodboard">
+            <div class="container">
+                <h2>Moodboard</h2>
+                <p>Upload images to build your moodboard. Select multiple files to add inspiration.</p>
+                <input type="file" id="moodboard-upload" accept="image/*" multiple>
+                <div id="moodboard-gallery" class="image-gallery"></div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <h2>Contact</h2>
+                <p contenteditable="true">Get in touch with us. Edit this section with your contact details.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Joon Design Studio. All rights reserved.<br>Designed & developed by Joon.</p>
+        </div>
+    </footer>
+<button onclick="toggleTheme()">Dark / Light</button>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+</script>
+
+    <!-- JavaScript: One clean block at the bottom for handling image uploads -->
+    <script>
+        // Function to handle image uploads and display them in galleries
+        function handleImageUpload(inputId, galleryId) {
+            const input = document.getElementById(inputId);
+            const gallery = document.getElementById(galleryId);
+            
+            input.addEventListener('change', function(event) {
+                const files = event.target.files;
+                gallery.innerHTML = ''; // Clear previous images
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const img = document.createElement('img');
+                            img.src = e.target.result;
+                            img.alt = file.name;
+                            img.classList.add('uploaded-image');
+                            gallery.appendChild(img);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            });
+        }
+        
+        // Attach handlers for each upload input
+        handleImageUpload('living-room-upload', 'living-room-gallery');
+        handleImageUpload('kitchen-upload', 'kitchen-gallery');
+        handleImageUpload('bedroom-upload', 'bedroom-gallery');
+        handleImageUpload('moodboard-upload', 'moodboard-gallery');
+</script>
+
+<script>
+function saveData() {
+    const data = {
+        html: document.querySelector("main").innerHTML
+    };
+    localStorage.setItem("pageData", JSON.stringify(data));
+    alert("Saved successfully");
+}
+
+function loadData() {
+    const saved = localStorage.getItem("pageData");
+    if (saved) {
+       document.querySelector("main").innerHTML =
+            JSON.parse(saved).html;
+    }
+}
+
+window.onload = loadData;
+</script>
+
+</body>
+</html>
+
